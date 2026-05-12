@@ -125,7 +125,6 @@
                 id="zero-flow-link"
                 href="https://zeroflow.luxworldplus.com/" 
                 target="_blank"
-                onclick="handleZeroFlowRedirection(event)"
                 class="group relative px-8 py-4 bg-transparent hover:bg-white/5 border border-slate-700 text-slate-300 font-semibold rounded-2xl transition-all duration-200 w-full sm:w-auto min-w-[200px] flex items-center justify-center gap-2"
             >
                 <i class="fa-solid fa-shield-halved text-slate-500"></i>
@@ -152,6 +151,7 @@
         const brandName = document.getElementById('brand-name');
         const versionTag = document.getElementById('version-tag');
         const engineBadge = document.getElementById('engine-badge');
+        const zeroFlowLink = document.getElementById('zero-flow-link');
 
         window.onload = function() {
             handleIncomingParameters();
@@ -159,7 +159,7 @@
             initTheme();
         };
 
-        // NEW: Handles text passed via URL parameter ?text=...
+        // Handles text passed via URL parameter ?text=...
         function handleIncomingParameters() {
             const params = new URLSearchParams(window.location.search);
             const incomingText = params.get('text');
@@ -167,17 +167,6 @@
                 textArea.value = decodeURIComponent(incomingText);
                 updateStats();
                 showToast("Text imported successfully");
-            }
-        }
-
-        // NEW: Handles redirection to Zero Flow with text parameter
-        function handleZeroFlowRedirection(e) {
-            const text = textArea.value.trim();
-            if (text) {
-                e.preventDefault();
-                const baseUrl = "https://zeroflow.luxworldplus.com/";
-                const targetUrl = `${baseUrl}?text=${encodeURIComponent(text)}`;
-                window.open(targetUrl, '_blank');
             }
         }
 
@@ -231,6 +220,13 @@
             const text = textArea.value.trim();
             const count = text ? text.split(/\s+/).length : 0;
             wordCountEl.textContent = count;
+            
+            // Sync Zero Flow link with current text for parameters
+            if (text) {
+                zeroFlowLink.href = `https://zeroflow.luxworldplus.com/?text=${encodeURIComponent(text)}`;
+            } else {
+                zeroFlowLink.href = "https://zeroflow.luxworldplus.com/";
+            }
         }
 
         function clearText() {
